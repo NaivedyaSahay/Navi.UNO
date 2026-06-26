@@ -1,0 +1,15 @@
+{
+  "name": "navi-uno",
+  "version": "1.0.0",
+  "description": "Unified build and run scripts for Navi-Uno",
+  "scripts": {
+    "install-client": "npm install --prefix client",
+    "install-server": "npm install --prefix server",
+    "build-client": "npm run build --prefix client",
+    "build": "npm run install-client && npm run build-client && npm run install-server",
+    "start": "npm start --prefix server"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

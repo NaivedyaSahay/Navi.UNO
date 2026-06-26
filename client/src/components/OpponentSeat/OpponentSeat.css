@@ -1,0 +1,156 @@
+.opponent-seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition: all var(--transition-normal);
+  position: relative;
+  min-width: 90px;
+}
+
+.opponent-seat.active-turn {
+  border-color: var(--accent-gold);
+  background: rgba(245, 158, 11, 0.08);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+}
+
+.opponent-seat.disconnected {
+  opacity: 0.4;
+  filter: grayscale(0.7);
+}
+
+/* ─── Turn beam ───────────────────────────────────────────────────────────── */
+.turn-beam {
+  position: absolute;
+  inset: -2px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--accent-gold);
+  animation: pulse-ring 1.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ─── Opponent Cards ──────────────────────────────────────────────────────── */
+.opponent-cards {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 52px;
+  position: relative;
+  width: 80px;
+}
+
+.opponent-card-slot {
+  position: absolute;
+  transform-origin: bottom center;
+  transition: transform var(--transition-normal);
+}
+
+.no-cards-indicator {
+  width: 32px;
+  height: 42px;
+  border: 2px dashed var(--accent-green);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--accent-green);
+}
+
+/* ─── Avatar ──────────────────────────────────────────────────────────────── */
+.opponent-avatar-wrap {
+  position: relative;
+  width: 44px;
+  height: 44px;
+}
+
+.opponent-avatar {
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+  background: var(--bg-glass);
+  border-radius: 50%;
+  border: 2px solid var(--border-glass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-normal);
+}
+
+.opponent-avatar.glow {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+}
+
+.turn-arrow {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: var(--accent-gold);
+  animation: bounce-arrow 0.8s ease-in-out infinite;
+}
+
+@keyframes bounce-arrow {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(3px); }
+}
+
+.uno-badge {
+  position: absolute;
+  top: -6px;
+  right: -12px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+  letter-spacing: 1px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(245,158,11,0.5);
+  animation: bounce-in 0.3s ease;
+}
+
+/* ─── Name & Stats ────────────────────────────────────────────────────────── */
+.opponent-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.opponent-stats {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card-count-badge {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-full);
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.disconnect-badge {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-full);
+  padding: 2px 6px;
+  font-size: 10px;
+  color: var(--accent-red);
+}
